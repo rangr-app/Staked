@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink text-slate-100 antialiased;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .card {
+    @apply rounded-2xl border border-ink-line bg-ink-card/70 backdrop-blur;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-stake-400/60 disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-stake-500 text-ink hover:bg-stake-400 shadow-glow;
+  }
+
+  .btn-ghost {
+    @apply btn border border-ink-line bg-transparent text-slate-200 hover:border-stake-500/60 hover:text-white;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-stake-400;
+  }
+
+  .stat-num {
+    @apply text-3xl font-bold tracking-tight text-white sm:text-4xl;
+  }
+}
+
+/* Subtle animated gradient for hero backdrop */
+.hero-glow {
+  background:
+    radial-gradient(60% 60% at 50% 0%, rgba(50, 213, 131, 0.18) 0%, transparent 70%),
+    radial-gradient(40% 40% at 80% 20%, rgba(253, 176, 34, 0.12) 0%, transparent 70%);
+}
